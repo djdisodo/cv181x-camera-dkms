@@ -358,7 +358,7 @@ static int cv181x_csi_s_fmt(struct file *file, void *priv,
 	sd_fmt.format.code = csi->fmt->mbus_code;
 
 	state = v4l2_subdev_lock_and_get_active_state(&csi->csi2_subdev);
-	ret = cv181x_csi2_set_format(&csi->csi2_subdev, state, &sd_fmt);
+	ret = cv181x_csi2_set_format(&csi->csi2_subdev, NULL, state, &sd_fmt);
 	v4l2_subdev_unlock_state(state);
 	if (ret)
 		return ret;

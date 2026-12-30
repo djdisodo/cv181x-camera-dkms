@@ -91,6 +91,7 @@ static int cv181x_csi2_enum_mbus_code(struct v4l2_subdev *sd,
 }
 
 int cv181x_csi2_set_format(struct v4l2_subdev *sd,
+			   const struct v4l2_subdev_client_info *ci,
 			   struct v4l2_subdev_state *state,
 			   struct v4l2_subdev_format *format)
 {
@@ -150,7 +151,7 @@ static int cv181x_csi2_init_state(struct v4l2_subdev *sd,
 		},
 	};
 
-	return cv181x_csi2_set_format(sd, state, &format);
+	return cv181x_csi2_set_format(sd, NULL, state, &format);
 }
 
 static int cv181x_csi2_enable_streams(struct v4l2_subdev *sd,
